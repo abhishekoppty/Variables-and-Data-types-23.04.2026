@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variables and Data Types</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <div id="mainPage">
+    <h1>Learn Variables and Data Types</h1>
+    <div class="container">
+        <div class="card" onclick="showContent('variables')">
+            <h2>Variables</h2>
+            <p>Click to learn about variables.</p>
+        </div>
+
+        <div class="card" onclick="showContent('data-types')">
+            <h2>Data Types</h2>
+            <p>Click to learn about data types.</p>
+        </div>
+    </div>
+    </div>
+
+    <div id="variables" class="content">
+        <h2>What are Variables?</h2>
+        <p>Variables are containers for storing data values. In JavaScript, you can declare variables using var, let, or const.</p>
+        <h2>Variable Declarations</h2>
+        <p>Variables can be declared with different keywords:</p>
+        <ul>
+            <li><strong>var:</strong> Function-scoped, can be redeclared and updated.</li>
+            <li><strong>let:</strong> Block-scoped, can be updated but not redeclared.</li>
+            <li><strong>const:</strong> Block-scoped, cannot be updated or redeclared.</li>
+        </ul>
+
+        <p><b>Example for var</b></p>
+        <pre>
+            <code>
+                var a = 2;
+                a = 3; // Allowed
+                var a = 4; // Allowed
+                console.log(a); // Output: 4
+            </code>
+        </pre>
+        <p><b>Example for let</b></p>
+        <pre>
+            <code>
+                let b = 5;
+                b = 6; // Allowed
+                let b = 7; // Not allowed, will throw an error
+                console.log(b); // Output: 6
+            </code>
+        </pre>  
+        <p><b>Example for const</b></p>
+        <pre>
+            <code>
+                const c = 10;
+                c = 11; // Not allowed, will throw an error
+                const c = 12; // Not allowed, will throw an error
+                console.log(c); // Output: 10
+            </code>
+        </pre>
+
+        <h2>Variable names must follow certain rules:</h2>
+        <ul>
+            <li>They should not start with a number.</li>
+            <li>They cannot contain spaces.</li>
+            <li>They can include letters, numbers, underscores, and dollar signs.</li>
+        </ul>
+        <div class="btn">
+            <button onclick="goBack('mainPage')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button onclick="goNext('data-types')"><i class="fa-solid fa-arrow-right"></i> Next</button>
+        </div>
+    </div>
+
+    <div id="data-types" class="content">
+        <h2>Data Types</h2>
+        <p>Data types define the type of value a variable can hold.</p>
+        <p>There are two main categories of data types:</p>
+        <p><b>1. Primitive Data Types</b></p>
+        <ul>
+            <li><strong>String:</strong> A sequence of characters.</li>
+            <li><strong>Number:</strong> A numeric value.</li>
+            <li><strong>Boolean:</strong> A logical value, either true or false.</li>
+            <li><strong>Undefined:</strong> A variable that has been declared but not assigned a value.</li>
+            <li><strong>Null:</strong> A value that represents no value.</li>
+            <li><strong>Bigint:</strong> A data type for large integers.</li>
+        </ul>
+        <p><b>2. Non-Primitive Data Types</b></p>
+        <ul>
+            <li><strong>Object:</strong> A collection of properties.</li>
+            <li><strong>Array:</strong> A special type of object used to store multiple values.</li>
+            <li><strong>Function:</strong> A block of code designed to perform a particular task.</li>
+        </ul>
+        <p><b>Example for primitive data types:</b></p>
+        <pre>
+            <code>
+                let name = "Abhishek"; // String
+                let age = 25; // Number
+                let isStudent = true; // Boolean
+                let address = null; // Null
+                let id; // Undefined
+            </code>
+        </pre>
+        <p><b>Example for non-primitive data types:</b></p>
+        <pre>
+            <code>
+                let person = {
+                    name: "Abhishek",
+                    age: 25
+                }; // Object
+
+                let numbers = [1, 2, 3, 4, 5]; // Array
+
+                function greet() {
+                    console.log("Hello!");
+                } // Function
+            </code>
+        </pre>
+
+        <h2>Type checking</h2>
+        <p>You can use the <code>typeof</code> operator to check the data type of a variable:</p>
+        <pre>
+            <code>
+                let name = "Abhishek"; 
+                console.log(typeof name); // string
+
+                let age = 25; 
+                console.log(typeof age); // number
+
+                let isStudent = true; 
+                console.log(typeof isStudent); // boolean
+
+                let address = {
+                    city: "Hyderabad",
+                    Pincode: 500001
+                };  
+                console.log(typeof address); // object
+                
+                let id;
+                console.log(typeof id); // undefined
+            </code>
+        </pre>
+        <div class="btn">
+            <button onclick="goBack('variables')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button onclick="goNext('mainPage')"><i class="fa-solid fa-arrow-right"></i> Next</button>
+        </div>
+    </div>
+
+    <script>
+        function showContent(content) {
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('variables').style.display = 'none';
+            document.getElementById('data-types').style.display = 'none';
+            document.getElementById(content).style.display = 'block';
+        }
+
+        function goNext(section) {
+            showContent(section);
+        }
+        function goBack(section) {
+            showContent(section);
+        }
+    </script>
+</body>
+</html>
